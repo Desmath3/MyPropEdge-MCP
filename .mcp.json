@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mypropedge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Desmath3/MyPropEdge-MCP"
+      ],
+      "env": {
+        "MYPROPEDGE_MCP_URL": "https://edge.mypropguard.io/mcp"
+      }
+    }
+  }
+}

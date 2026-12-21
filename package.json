@@ -1,0 +1,37 @@
+{
+  "name": "mypropedge-mcp-connector",
+  "version": "1.0.0",
+  "description": "Small open-source MCP stdio connector for the hosted MyPropEdge remote server",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mypropedge-mcp": "./bin/mypropedge-mcp.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "server.json",
+    "llms-install.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "prop-firms",
+    "trading-research",
+    "mypropedge"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Desmath3/MyPropEdge-MCP.git"
+  },
+  "homepage": "https://edge.mypropguard.io/ai",
+  "bugs": "https://github.com/Desmath3/MyPropEdge-MCP/issues"
+}

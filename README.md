@@ -1,8 +1,8 @@
 # MyPropEdge MCP
 
-Public metadata and documentation for the hosted MyPropEdge MCP server.
+Public metadata, documentation, and a small open-source connector for the hosted MyPropEdge MCP server.
 
-This repository is intentionally metadata-only. It does not contain the private MyPropEdge product source code. The MIT license in this repository applies only to the files in this repository.
+This repository contains only public documentation, discovery metadata, and a small open-source MCP connector. It does not contain the private MyPropEdge product source code. The MIT license in this repository applies only to the files in this repository.
 
 ## Hosted MCP server
 
@@ -28,9 +28,11 @@ Public read-only research tools work without authentication. Private library, ac
 - OAuth authorization server metadata: https://edge.mypropguard.io/.well-known/oauth-authorization-server
 - OAuth protected-resource metadata: https://edge.mypropguard.io/.well-known/oauth-protected-resource/mcp
 
-## Client configuration
+## Open-source connector
 
-Use the remote endpoint directly in MCP clients that support Streamable HTTP remote servers:
+This repository includes a small zero-dependency Node.js stdio connector. It forwards MCP JSON-RPC messages to the hosted MyPropEdge endpoint. It does not contain trading logic, private product behavior, customer data, or secrets.
+
+For MCP clients that support remote Streamable HTTP servers directly, use:
 
 ```json
 {
@@ -42,7 +44,26 @@ Use the remote endpoint directly in MCP clients that support Streamable HTTP rem
 }
 ```
 
-Exact configuration shape varies by client. If the client asks for a transport, choose Streamable HTTP. If it asks for authentication, leave authentication empty for the public research tools or sign in through OAuth for private features.
+For MCP clients that only support local stdio servers, use the connector:
+
+```json
+{
+  "mcpServers": {
+    "mypropedge": {
+      "command": "npx",
+      "args": ["-y", "github:Desmath3/MyPropEdge-MCP"]
+    }
+  }
+}
+```
+
+Optional environment variables:
+
+- `MYPROPEDGE_API_KEY`: Bearer API key for private library, account-tier, and validation features. Public research tools do not need it.
+- `MYPROPEDGE_MCP_URL`: remote endpoint override. Defaults to `https://edge.mypropguard.io/mcp`.
+- `MYPROPEDGE_TIMEOUT_MS`: request timeout in milliseconds. Defaults to `30000`.
+
+Exact configuration shape varies by client. If the client asks for a transport, choose Streamable HTTP for direct remote use or stdio for the connector. If it asks for authentication, leave authentication empty for the public research tools or sign in through OAuth for private features.
 
 ## Support and security
 
