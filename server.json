@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.mypropguard.edge/mypropedge",
+  "title": "MyPropEdge",
+  "description": "Compare prop-firm plans and test trades against tracked rules. No trading tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://edge.mypropguard.io/ai",
+  "icons": [
+    {
+      "src": "https://edge.mypropguard.io/brand/favicons/favicon-orange-48x48.png",
+      "sizes": ["48x48"],
+      "mimeType": "image/png"
+    },
+    {
+      "src": "https://edge.mypropguard.io/brand/favicons/favicon-orange-256x256.png",
+      "sizes": ["256x256"],
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://edge.mypropguard.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token. Use a MyPropEdge MCP API key or OAuth access token for private library, account-tier, and strategy-validation features; public research tools also work without authentication.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "Bearer mpe_YOUR_KEY"
+        }
+      ]
+    }
+  ]
+}
