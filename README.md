@@ -83,6 +83,14 @@ gemini extensions install https://github.com/Desmath3/MyPropEdge-MCP
 
 This repository is also structured as a single-plugin Cursor plugin. The Cursor manifest is [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json), and [`mcp.json`](mcp.json) connects directly to the hosted Streamable HTTP endpoint.
 
+## Kiro
+
+Add the hosted MyPropEdge server to Kiro in one click:
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=MyPropEdge&config=%7B%22url%22%3A%22https%3A%2F%2Fedge.mypropguard.io%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+The one-click configuration uses the public remote endpoint directly. Public research tools do not require authentication.
+
 ## Support and security
 
 - Support: edge@mypropguard.io
