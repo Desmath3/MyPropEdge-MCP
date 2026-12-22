@@ -91,6 +91,14 @@ Add the hosted MyPropEdge server to Kiro in one click:
 
 The one-click configuration uses the public remote endpoint directly. Public research tools do not require authentication.
 
+## Independent MCP listing
+
+MyPropEdge is listed on Glama: [MyPropEdge MCP server](https://glama.ai/mcp/servers/Desmath3/MyPropEdge-MCP).
+
+[![MyPropEdge MCP server](https://glama.ai/mcp/servers/Desmath3/MyPropEdge-MCP/badges/score.svg)](https://glama.ai/mcp/servers/Desmath3/MyPropEdge-MCP)
+
+You can use that listing to browse the public tools, check the independent quality score, and test the server online with MCP Inspector before installing it.
+
 ## Support and security
 
 - Support: edge@mypropguard.io
