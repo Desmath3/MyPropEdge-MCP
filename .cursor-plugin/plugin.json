@@ -1,0 +1,20 @@
+{
+  "name": "mypropedge",
+  "displayName": "MyPropEdge",
+  "version": "1.0.0",
+  "description": "Read-only prop-firm research tools for comparing challenge rules, payouts, drawdowns, refunds, consistency rules, and pass-risk scenarios.",
+  "author": {
+    "name": "Tickwire Labs",
+    "email": "edge@mypropguard.io"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "prop-trading",
+    "prop-firms",
+    "trading-research",
+    "finance",
+    "risk-management"
+  ],
+  "logo": "assets/logo.png"
+}
