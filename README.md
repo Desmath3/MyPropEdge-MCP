@@ -1,5 +1,7 @@
 # MyPropEdge MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-desmath3-mypropedge-mcp-95c7d338/badge.svg)](https://www.tensorblock.co/mcp/servers/github-desmath3-mypropedge-mcp-95c7d338)
+
 Public metadata, documentation, and a small open-source connector for the hosted MyPropEdge MCP server.
 
 This repository contains only public documentation, discovery metadata, and a small open-source MCP connector. It does not contain the private MyPropEdge product source code. The MIT license in this repository applies only to the files in this repository.
