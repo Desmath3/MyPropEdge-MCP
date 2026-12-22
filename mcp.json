@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mypropedge": {
+      "url": "https://edge.mypropguard.io/mcp"
+    }
+  }
+}

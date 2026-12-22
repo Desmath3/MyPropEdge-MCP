@@ -79,6 +79,10 @@ Install it from the public repository URL:
 gemini extensions install https://github.com/Desmath3/MyPropEdge-MCP
 ```
 
+## Cursor plugin
+
+This repository is also structured as a single-plugin Cursor plugin. The Cursor manifest is [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json), and [`mcp.json`](mcp.json) connects directly to the hosted Streamable HTTP endpoint.
+
 ## Support and security
 
 - Support: edge@mypropguard.io
