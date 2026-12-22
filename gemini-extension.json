@@ -1,0 +1,12 @@
+{
+  "name": "mypropedge-mcp",
+  "version": "1.0.0",
+  "description": "Read-only prop-firm research tools for comparing challenge rules, payouts, drawdowns, refunds, consistency rules, and pass-risk scenarios.",
+  "mcpServers": {
+    "mypropedge": {
+      "httpUrl": "https://edge.mypropguard.io/mcp",
+      "timeout": 30000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -69,6 +69,16 @@ Optional environment variables:
 
 Exact configuration shape varies by client. If the client asks for a transport, choose Streamable HTTP for direct remote use or stdio for the connector. If it asks for authentication, leave authentication empty for the public research tools or sign in through OAuth for private features.
 
+## Gemini CLI extension
+
+This repository also includes a Gemini CLI extension manifest in [`gemini-extension.json`](gemini-extension.json). It connects Gemini CLI directly to the hosted Streamable HTTP endpoint and uses [`GEMINI.md`](GEMINI.md) for safe usage guidance.
+
+Install it from the public repository URL:
+
+```bash
+gemini extensions install https://github.com/Desmath3/MyPropEdge-MCP
+```
+
 ## Support and security
 
 - Support: edge@mypropguard.io
