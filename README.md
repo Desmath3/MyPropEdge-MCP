@@ -23,7 +23,7 @@ MyPropEdge does not provide trading execution through this MCP server. It is res
 
 ## Public research datasets
 
-MyPropEdge also publishes keyless JSON and CSV prop-firm research datasets. The OpenAPI definition is [`openapi.json`](openapi.json) and can be used by API directories, documentation tools, and AI agents. Dataset figures are research snapshots, not guarantees or financial advice.
+MyPropEdge also publishes keyless JSON and CSV prop-firm research datasets. The OpenAPI definition is [`openapi.json`](openapi.json) and can be used by API directories, documentation tools, and AI agents. It covers 21 keyless JSON and CSV endpoints. Dataset figures are research snapshots, not guarantees or financial advice.
 
 ## Authentication
 

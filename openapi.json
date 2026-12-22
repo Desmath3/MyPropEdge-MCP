@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "MyPropEdge Prop Firm Research Datasets",
-    "version": "1.0.0",
-    "description": "Public, keyless JSON and CSV research datasets from MyPropEdge. The datasets compare modeled prop-firm challenge rules, payout schedules, drawdown rules, consistency rules, reset times, and minimum trading-day requirements. Figures are research snapshots, not guarantees or financial advice. Check the firms' current rules before relying on them.",
+    "version": "1.1.0",
+    "description": "Public, keyless JSON and CSV research datasets from MyPropEdge. The datasets compare modeled prop-firm challenge rules, payout schedules, drawdown rules, consistency rules, reset times, minimum trading-day requirements, refund evidence, profit splits, and sourced pass-rate evidence. Figures are research snapshots, not guarantees or financial advice. Check the firms' current rules before relying on them.",
     "contact": {
       "name": "MyPropEdge Support",
       "url": "https://edge.mypropguard.io/ai",
@@ -20,6 +20,11 @@
       "description": "MyPropEdge production"
     }
   ],
+  "security": [],
+  "externalDocs": {
+    "description": "Research methodology and evidence boundaries",
+    "url": "https://edge.mypropguard.io/research/method"
+  },
   "tags": [
     {
       "name": "datasets",
@@ -27,15 +32,17 @@
     }
   ],
   "paths": {
-    "/prop-firm-daily-loss-reset-times.json": {
+    "/research/prop-firm-rules-statistics.json": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Daily loss reset time dataset",
-        "description": "JSON dataset comparing modeled daily-loss reset times across tracked prop-firm plans.",
-        "operationId": "getDailyLossResetTimesJson",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "Prop-firm rules statistics JSON",
+        "description": "Full active tracked catalog with aggregate statistics, per-profile rules, evidence statuses, verification state, source URLs, and citation metadata. Human-readable evidence and caveats: https://edge.mypropguard.io/research/prop-firm-rules-statistics",
+        "operationId": "getPropFirmRulesStatisticsJson",
         "responses": {
           "200": {
-            "description": "Daily loss reset time research dataset",
+            "description": "Prop-firm rules statistics JSON",
             "content": {
               "application/json": {
                 "schema": {
@@ -43,19 +50,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
-    "/prop-firm-daily-loss-reset-times.csv": {
+    "/research/prop-firm-rules-statistics.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Daily loss reset time CSV",
-        "description": "CSV export of the daily-loss reset time research dataset.",
-        "operationId": "getDailyLossResetTimesCsv",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "Prop-firm rules statistics CSV",
+        "description": "Aggregated evaluation-model, daily-loss-basis, maximum-loss, consistency, payout-timing, profit-split, and refund-state counts for active tracked challenge profiles. Human-readable evidence and caveats: https://edge.mypropguard.io/research/prop-firm-rules-statistics",
+        "operationId": "getPropFirmRulesStatisticsCsv",
         "responses": {
           "200": {
-            "description": "Daily loss reset time CSV export",
+            "description": "Prop-firm rules statistics CSV",
             "content": {
               "text/csv": {
                 "schema": {
@@ -63,19 +75,49 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
-    "/trailing-drawdown-prop-firms.json": {
+    "/research/prop-firm-rules-profiles.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Trailing drawdown firm dataset",
-        "description": "JSON dataset comparing modeled trailing-drawdown rules across tracked prop-firm plans.",
-        "operationId": "getTrailingDrawdownFirmsJson",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "Prop-firm rule profiles CSV",
+        "description": "One row per active tracked profile rule entry, including profile metadata, evidence status, source citation, verification state, and source URLs. Human-readable evidence and caveats: https://edge.mypropguard.io/research/prop-firm-rules-statistics",
+        "operationId": "getPropFirmRulesProfilesCsv",
         "responses": {
           "200": {
-            "description": "Trailing drawdown research dataset",
+            "description": "Prop-firm rule profiles CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/prop-firm-pass-rates.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm pass-rate evidence dataset JSON",
+        "description": "Sourced pass-rate, funded-status, payout-rate, and participation metrics with numerator, denominator, sample, caveat, and source URL for each value. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-pass-rates",
+        "operationId": "getPropFirmPassRatesJson",
+        "responses": {
+          "200": {
+            "description": "prop-firm pass-rate evidence dataset JSON",
             "content": {
               "application/json": {
                 "schema": {
@@ -83,19 +125,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
-    "/trailing-drawdown-prop-firms.csv": {
+    "/prop-firm-pass-rates.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Trailing drawdown firm CSV",
-        "description": "CSV export of the trailing-drawdown research dataset.",
-        "operationId": "getTrailingDrawdownFirmsCsv",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm pass-rate evidence dataset CSV",
+        "description": "CSV export of the prop-firm pass-rate evidence dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-pass-rates",
+        "operationId": "getPropFirmPassRatesCsv",
         "responses": {
           "200": {
-            "description": "Trailing drawdown CSV export",
+            "description": "prop-firm pass-rate evidence dataset CSV",
             "content": {
               "text/csv": {
                 "schema": {
@@ -103,19 +150,174 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/prop-firms-that-refund-challenge-fees.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "challenge-fee refund dataset JSON",
+        "description": "Tracked refundable challenge-fee rows, documented versus unknown payout timing, full three-state catalog breakdown, caveats, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firms-that-refund-challenge-fees",
+        "operationId": "getPropFirmsThatRefundChallengeFeesJson",
+        "responses": {
+          "200": {
+            "description": "challenge-fee refund dataset JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/prop-firms-that-refund-challenge-fees.csv": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "challenge-fee refund dataset CSV",
+        "description": "CSV export of the challenge-fee refund dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firms-that-refund-challenge-fees",
+        "operationId": "getPropFirmsThatRefundChallengeFeesCsv",
+        "responses": {
+          "200": {
+            "description": "challenge-fee refund dataset CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/instant-funding-prop-firms.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "instant funding prop-firm dataset JSON",
+        "description": "Tracked instant funding profiles, program structure mix, drawdown models, profit splits, payout timing, consistency caps, tri-state refund status, caveats, model gaps, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/instant-funding-prop-firms",
+        "operationId": "getInstantFundingPropFirmsJson",
+        "responses": {
+          "200": {
+            "description": "instant funding prop-firm dataset JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/instant-funding-prop-firms.csv": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "instant funding prop-firm dataset CSV",
+        "description": "CSV export of the instant funding prop-firm dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/instant-funding-prop-firms",
+        "operationId": "getInstantFundingPropFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "instant funding prop-firm dataset CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/high-profit-split-prop-firms.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "high profit split prop-firm dataset JSON",
+        "description": "Tracked starting profit splits above 80% with reported or enforced evidence, full-catalog tier breakdown, payout timing, drawdown, consistency caps, caveats, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/high-profit-split-prop-firms",
+        "operationId": "getHighProfitSplitPropFirmsJson",
+        "responses": {
+          "200": {
+            "description": "high profit split prop-firm dataset JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/high-profit-split-prop-firms.csv": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "high profit split prop-firm dataset CSV",
+        "description": "CSV export of the high profit split prop-firm dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/high-profit-split-prop-firms",
+        "operationId": "getHighProfitSplitPropFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "high profit split prop-firm dataset CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/fast-payout-prop-firms.json": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Fast payout firm dataset",
-        "description": "JSON dataset comparing modeled first-payout waits, recurring payout cycles, profit splits, and evidence notes across tracked prop-firm plans.",
-        "operationId": "getFastPayoutFirmsJson",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm payout schedule dataset JSON",
+        "description": "Tracked first-payout waits, recurring payout cycles, profit splits, evidence statuses, caveats, model gaps, and source provenance across active prop-firm profiles. Human-readable evidence and caveats: https://edge.mypropguard.io/fast-payout-prop-firms",
+        "operationId": "getFastPayoutPropFirmsJson",
         "responses": {
           "200": {
-            "description": "Fast payout research dataset",
+            "description": "prop-firm payout schedule dataset JSON",
             "content": {
               "application/json": {
                 "schema": {
@@ -123,19 +325,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/fast-payout-prop-firms.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Fast payout firm CSV",
-        "description": "CSV export of the fast-payout research dataset.",
-        "operationId": "getFastPayoutFirmsCsv",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm payout schedule dataset CSV",
+        "description": "CSV export of the prop-firm payout schedule dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/fast-payout-prop-firms",
+        "operationId": "getFastPayoutPropFirmsCsv",
         "responses": {
           "200": {
-            "description": "Fast payout CSV export",
+            "description": "prop-firm payout schedule dataset CSV",
             "content": {
               "text/csv": {
                 "schema": {
@@ -143,19 +350,74 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/trailing-drawdown-prop-firms.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "trailing drawdown prop-firm dataset JSON",
+        "description": "Tracked trailing maximum-loss models with balance, equity, and end-of-day mechanisms, evidence statuses, caveats, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/trailing-drawdown-prop-firms",
+        "operationId": "getTrailingDrawdownPropFirmsJson",
+        "responses": {
+          "200": {
+            "description": "trailing drawdown prop-firm dataset JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/trailing-drawdown-prop-firms.csv": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "trailing drawdown prop-firm dataset CSV",
+        "description": "CSV export of the trailing drawdown prop-firm dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/trailing-drawdown-prop-firms",
+        "operationId": "getTrailingDrawdownPropFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "trailing drawdown prop-firm dataset CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/prop-firm-consistency-rules.json": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Consistency rule dataset",
-        "description": "JSON dataset comparing modeled evaluation and funded consistency rules across tracked prop-firm plans.",
-        "operationId": "getConsistencyRulesJson",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm consistency rules dataset JSON",
+        "description": "Tracked evaluation-stage and funded-stage best-day consistency caps with evidence statuses, caveats, verification state, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-consistency-rules",
+        "operationId": "getPropFirmConsistencyRulesJson",
         "responses": {
           "200": {
-            "description": "Consistency rule research dataset",
+            "description": "prop-firm consistency rules dataset JSON",
             "content": {
               "application/json": {
                 "schema": {
@@ -163,19 +425,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/prop-firm-consistency-rules.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "Consistency rule CSV",
-        "description": "CSV export of the consistency-rule research dataset.",
-        "operationId": "getConsistencyRulesCsv",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "prop-firm consistency rules dataset CSV",
+        "description": "CSV export of the prop-firm consistency rules dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-consistency-rules",
+        "operationId": "getPropFirmConsistencyRulesCsv",
         "responses": {
           "200": {
-            "description": "Consistency rule CSV export",
+            "description": "prop-firm consistency rules dataset CSV",
             "content": {
               "text/csv": {
                 "schema": {
@@ -183,19 +450,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/prop-firms-no-minimum-trading-days.json": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "No minimum trading day firm dataset",
-        "description": "JSON dataset comparing modeled minimum trading-day requirements across tracked prop-firm plans.",
-        "operationId": "getNoMinimumTradingDayFirmsJson",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "zero minimum trading day prop-firm dataset JSON",
+        "description": "Tracked evaluation profiles with zero minimum trading days in every evaluation phase, including evidence state, caveats, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firms-no-minimum-trading-days",
+        "operationId": "getPropFirmsNoMinimumTradingDaysJson",
         "responses": {
           "200": {
-            "description": "Minimum trading-day research dataset",
+            "description": "zero minimum trading day prop-firm dataset JSON",
             "content": {
               "application/json": {
                 "schema": {
@@ -203,19 +475,24 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
     },
     "/prop-firms-no-minimum-trading-days.csv": {
       "get": {
-        "tags": ["datasets"],
-        "summary": "No minimum trading day firm CSV",
-        "description": "CSV export of the minimum trading-day research dataset.",
-        "operationId": "getNoMinimumTradingDayFirmsCsv",
+        "tags": [
+          "datasets"
+        ],
+        "summary": "zero minimum trading day prop-firm dataset CSV",
+        "description": "CSV export of the zero minimum trading day prop-firm dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firms-no-minimum-trading-days",
+        "operationId": "getPropFirmsNoMinimumTradingDaysCsv",
         "responses": {
           "200": {
-            "description": "Minimum trading-day CSV export",
+            "description": "zero minimum trading day prop-firm dataset CSV",
             "content": {
               "text/csv": {
                 "schema": {
@@ -223,6 +500,59 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/prop-firm-daily-loss-reset-times.json": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "daily-loss reset time dataset JSON",
+        "description": "Tracked daily-loss reset clocks, first-stage daily loss limits, measurement basis, evidence statuses, caveats, and source provenance. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-daily-loss-reset-times",
+        "operationId": "getPropFirmDailyLossResetTimesJson",
+        "responses": {
+          "200": {
+            "description": "daily-loss reset time dataset JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        }
+      }
+    },
+    "/prop-firm-daily-loss-reset-times.csv": {
+      "get": {
+        "tags": [
+          "datasets"
+        ],
+        "summary": "daily-loss reset time dataset CSV",
+        "description": "CSV export of the daily-loss reset time dataset. Human-readable evidence and caveats: https://edge.mypropguard.io/prop-firm-daily-loss-reset-times",
+        "operationId": "getPropFirmDailyLossResetTimesCsv",
+        "responses": {
+          "200": {
+            "description": "daily-loss reset time dataset CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
           }
         }
       }
@@ -232,49 +562,7 @@
     "schemas": {
       "Dataset": {
         "type": "object",
-        "required": ["dataset", "datasetUrl", "csvUrl", "dateModified", "scope", "coverage", "rows"],
-        "properties": {
-          "dataset": {
-            "type": "string",
-            "description": "Human-readable dataset name"
-          },
-          "datasetUrl": {
-            "type": "string",
-            "format": "uri",
-            "description": "Canonical human documentation page"
-          },
-          "csvUrl": {
-            "type": "string",
-            "format": "uri",
-            "description": "CSV export URL"
-          },
-          "dateModified": {
-            "type": "string",
-            "format": "date",
-            "description": "Dataset revision date"
-          },
-          "scope": {
-            "type": "string",
-            "description": "Coverage and interpretation notes"
-          },
-          "evidencePolicy": {
-            "type": "string",
-            "description": "Evidence and source policy"
-          },
-          "coverage": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Dataset coverage counts and metadata"
-          },
-          "rows": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": true
-            },
-            "description": "Research rows. Fields vary by dataset and are documented on the canonical dataset page."
-          }
-        },
+        "description": "A research dataset object. Exact fields vary by dataset and are documented on the linked human-readable evidence page.",
         "additionalProperties": true
       }
     }
