@@ -1,0 +1,282 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MyPropEdge Prop Firm Research Datasets",
+    "version": "1.0.0",
+    "description": "Public, keyless JSON and CSV research datasets from MyPropEdge. The datasets compare modeled prop-firm challenge rules, payout schedules, drawdown rules, consistency rules, reset times, and minimum trading-day requirements. Figures are research snapshots, not guarantees or financial advice. Check the firms' current rules before relying on them.",
+    "contact": {
+      "name": "MyPropEdge Support",
+      "url": "https://edge.mypropguard.io/ai",
+      "email": "edge@mypropguard.io"
+    },
+    "x-logo": {
+      "url": "https://edge.mypropguard.io/icon.png",
+      "altText": "MyPropEdge"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://edge.mypropguard.io",
+      "description": "MyPropEdge production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "datasets",
+      "description": "Public prop-firm research datasets"
+    }
+  ],
+  "paths": {
+    "/prop-firm-daily-loss-reset-times.json": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Daily loss reset time dataset",
+        "description": "JSON dataset comparing modeled daily-loss reset times across tracked prop-firm plans.",
+        "operationId": "getDailyLossResetTimesJson",
+        "responses": {
+          "200": {
+            "description": "Daily loss reset time research dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prop-firm-daily-loss-reset-times.csv": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Daily loss reset time CSV",
+        "description": "CSV export of the daily-loss reset time research dataset.",
+        "operationId": "getDailyLossResetTimesCsv",
+        "responses": {
+          "200": {
+            "description": "Daily loss reset time CSV export",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trailing-drawdown-prop-firms.json": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Trailing drawdown firm dataset",
+        "description": "JSON dataset comparing modeled trailing-drawdown rules across tracked prop-firm plans.",
+        "operationId": "getTrailingDrawdownFirmsJson",
+        "responses": {
+          "200": {
+            "description": "Trailing drawdown research dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trailing-drawdown-prop-firms.csv": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Trailing drawdown firm CSV",
+        "description": "CSV export of the trailing-drawdown research dataset.",
+        "operationId": "getTrailingDrawdownFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "Trailing drawdown CSV export",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fast-payout-prop-firms.json": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Fast payout firm dataset",
+        "description": "JSON dataset comparing modeled first-payout waits, recurring payout cycles, profit splits, and evidence notes across tracked prop-firm plans.",
+        "operationId": "getFastPayoutFirmsJson",
+        "responses": {
+          "200": {
+            "description": "Fast payout research dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fast-payout-prop-firms.csv": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Fast payout firm CSV",
+        "description": "CSV export of the fast-payout research dataset.",
+        "operationId": "getFastPayoutFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "Fast payout CSV export",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prop-firm-consistency-rules.json": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Consistency rule dataset",
+        "description": "JSON dataset comparing modeled evaluation and funded consistency rules across tracked prop-firm plans.",
+        "operationId": "getConsistencyRulesJson",
+        "responses": {
+          "200": {
+            "description": "Consistency rule research dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prop-firm-consistency-rules.csv": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "Consistency rule CSV",
+        "description": "CSV export of the consistency-rule research dataset.",
+        "operationId": "getConsistencyRulesCsv",
+        "responses": {
+          "200": {
+            "description": "Consistency rule CSV export",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prop-firms-no-minimum-trading-days.json": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "No minimum trading day firm dataset",
+        "description": "JSON dataset comparing modeled minimum trading-day requirements across tracked prop-firm plans.",
+        "operationId": "getNoMinimumTradingDayFirmsJson",
+        "responses": {
+          "200": {
+            "description": "Minimum trading-day research dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prop-firms-no-minimum-trading-days.csv": {
+      "get": {
+        "tags": ["datasets"],
+        "summary": "No minimum trading day firm CSV",
+        "description": "CSV export of the minimum trading-day research dataset.",
+        "operationId": "getNoMinimumTradingDayFirmsCsv",
+        "responses": {
+          "200": {
+            "description": "Minimum trading-day CSV export",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Dataset": {
+        "type": "object",
+        "required": ["dataset", "datasetUrl", "csvUrl", "dateModified", "scope", "coverage", "rows"],
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "Human-readable dataset name"
+          },
+          "datasetUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Canonical human documentation page"
+          },
+          "csvUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "CSV export URL"
+          },
+          "dateModified": {
+            "type": "string",
+            "format": "date",
+            "description": "Dataset revision date"
+          },
+          "scope": {
+            "type": "string",
+            "description": "Coverage and interpretation notes"
+          },
+          "evidencePolicy": {
+            "type": "string",
+            "description": "Evidence and source policy"
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Dataset coverage counts and metadata"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Research rows. Fields vary by dataset and are documented on the canonical dataset page."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

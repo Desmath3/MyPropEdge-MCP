@@ -21,6 +21,10 @@ MyPropEdge helps traders research prop-firm challenge rules before paying for an
 
 MyPropEdge does not provide trading execution through this MCP server. It is research and validation software, not financial advice.
 
+## Public research datasets
+
+MyPropEdge also publishes keyless JSON and CSV prop-firm research datasets. The OpenAPI definition is [`openapi.json`](openapi.json) and can be used by API directories, documentation tools, and AI agents. Dataset figures are research snapshots, not guarantees or financial advice.
+
 ## Authentication
 
 Public read-only research tools work without authentication. Private library, account-tier, and strategy-validation features require a MyPropEdge account and use OAuth or a Bearer API key.
